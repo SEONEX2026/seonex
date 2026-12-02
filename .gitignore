@@ -1,11 +1,35 @@
+# Python
 __pycache__/
-.pytest_cache/
-.streamlit/
+*.py[cod]
+
+# Virtual environments
 .venv/
 venv/
-data/crawls/
-data/embeddings/
-data/*.db
-*.py[cod]
-.env
+env/
 
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and OS
+.DS_Store
+.vscode/
+
+# Logs and databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Model caches
+.cache/
+models/
+
+# Local application data
+data/

@@ -1,29 +1,56 @@
 import pytest
-from seonex.crawler import WebsiteCrawler, _resolves_to_private_address, normalize_url
-from seonex.seo_extractor import extract_page_features
+from unittest.mock import patch
+
+from backend.crawler.crawler import WebsiteCrawler
 
 
-def test_normalize_url_removes_fragments_and_tracking():
-    assert normalize_url("HTTPS://Example.com/path/?utm_source=x&b=2#part") == "https://example.com/path?b=2"
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1",
+        "http://localhost",
+        "http://192.168.1.1",
+        "http://10.0.0.1",
+    ],
+)
+def test_private_addresses_are_rejected(url):
+    with pytest.raises(ValueError):
+        WebsiteCrawler(url)
 
 
-def test_local_requires_explicit_demo_mode():
-    try:
-        WebsiteCrawler("http://localhost:8000")
-    except ValueError:
-        pass
-    else:
-        assert False
+def test_local_demo_is_disabled():
+    with pytest.raises(ValueError):
+        WebsiteCrawler(
+            "https://example.com",
+            allow_local_demo=True,
+        )
 
 
-def test_private_resolution_is_detected(monkeypatch):
-    monkeypatch.setattr("seonex.crawler.socket.getaddrinfo", lambda *_: [(None, None, None, None, ("127.0.0.1", 0))])
-    assert _resolves_to_private_address("example.test")
+def test_redirects_are_rejected():
+    with patch(
+        "backend.crawler.crawler._validate_public_host"
+    ):
+        crawler = WebsiteCrawler("https://example.com")
+
+        class FakeResponse:
+            status_code = 302
+
+            def close(self):
+                pass
+
+        crawler.session.get = lambda *args, **kwargs: FakeResponse()
+
+        with pytest.raises(Exception, match="Redirect detected"):
+            crawler._safe_get("https://example.com/redirect")
 
 
-def test_extractor_handles_missing_metadata():
-    page = extract_page_features("<html><body><main><h1>Hello</h1><p>Useful words</p></main></body></html>", "https://example.com")
-    assert page["title"] == ""
-    assert page["h1"] == "Hello"
-    # Main visible text includes the H1 as well as the paragraph.
-    assert page["word_count"] == 3
+def test_maximum_crawl_depth_is_limited():
+    with patch(
+        "backend.crawler.crawler._validate_public_host"
+    ):
+        crawler = WebsiteCrawler(
+            "https://example.com",
+            max_depth=100,
+        )
+
+        assert crawler.max_depth == 5
