@@ -1,0 +1,558 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI SEO Analyzer | SEONEX</title>
+  <meta name="description" content="Scan an authorised website using the SEONEX explainable SEO analyzer.">
+  <link rel="canonical" href="https://seonex2026.github.io/seonex/ai-analyzer.html">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .analyzer-panel {
+      margin-top: 28px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--panel);
+      border-radius: 14px;
+    }
+
+    .analyzer-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .analyzer-description {
+      color: var(--sub);
+      margin-bottom: 24px;
+    }
+
+    .analyzer-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group label,
+    .authorization-label {
+      font-weight: 600;
+    }
+
+    .analyzer-input,
+    .analyzer-select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--panel);
+      border-radius: 8px;
+      background: var(--base);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .authorization-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      color: var(--sub);
+    }
+
+    .authorization-label input {
+      margin-top: 6px;
+    }
+
+    .scan-button {
+      width: fit-content;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #11111b;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scan-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .scan-status {
+      margin-top: 18px;
+      color: var(--sub);
+      white-space: pre-wrap;
+    }
+
+    .results-section {
+      margin-top: 30px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .result-metric,
+    .result-card {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--panel);
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-metric strong {
+      display: block;
+      font-size: 1.7rem;
+      color: var(--blue);
+    }
+
+    .result-metric span,
+    .muted {
+      color: var(--sub);
+    }
+
+    .result-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .result-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .result-card p {
+      margin: 7px 0;
+    }
+
+    .result-card a {
+      overflow-wrap: anywhere;
+    }
+
+    .result-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      margin-bottom: 8px;
+      border-radius: 20px;
+      background: var(--panel);
+      color: var(--blue);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .recommendation-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  margin: 8px 0 12px;
+  border-radius: 20px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.recommendation-tag.consolidate {
+  background: rgba(243, 139, 168, .15);
+  color: #f38ba8;
+}
+
+.recommendation-tag.differentiate {
+  background: rgba(249, 226, 175, .15);
+  color: #f9e2af;
+}
+
+.recommendation-tag.keep {
+  background: rgba(166, 227, 161, .15);
+  color: #a6e3a1;
+}
+
+.conflict-signals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.conflict-signal {
+  padding: 10px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+
+.conflict-signal strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+    .error-message {
+      color: #f38ba8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media(max-width: 620px) {
+      .analyzer-panel {
+        padding: 18px;
+      }
+
+      .scan-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="shell">
+      <nav>
+        <a class="brand" href="index.html">SEONEX</a>
+        <ul>
+          <li><a href="activities.html">Activities</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="ai-analyzer.html" aria-current="page">AI SEO Analyzer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell ai-page">
+    <p class="eyebrow">Explainable SEO Intelligence</p>
+
+    <h1>SEONEX AI SEO Analyzer</h1>
+
+    <p class="lead">
+      Scan a website you own or are authorised to analyse, review page-to-page
+      similarity, explore potential conflicts, and inspect explainable recommendations.
+    </p>
+
+    <section class="analyzer-panel">
+      <h2>Website Scanner</h2>
+
+      <p class="analyzer-description">
+        Enter a website URL to discover pages and identify potential keyword
+        cannibalization issues.
+      </p>
+
+      <form id="scanForm" class="analyzer-form">
+
+        <div class="form-group">
+          <label for="websiteUrl">Website URL</label>
+          <input
+            class="analyzer-input"
+            type="url"
+            id="websiteUrl"
+            placeholder="https://example.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="maxPages">Maximum pages to scan</label>
+          <select class="analyzer-select" id="maxPages">
+            <option value="5">5 pages</option>
+            <option value="12" selected>12 pages</option>
+            <option value="20">20 pages</option>
+            <option value="30">30 pages</option>
+            <option value="50">50 pages</option>
+          </select>
+        </div>
+
+        <label class="authorization-label">
+          <input type="checkbox" id="authorized" required>
+          <span>
+            I confirm that I own this website or have permission to scan it.
+          </span>
+        </label>
+
+        <button type="submit" class="scan-button" id="scanButton">
+          Scan Website
+        </button>
+      </form>
+
+      <div
+        id="scanStatus"
+        class="scan-status"
+        role="status"
+        aria-live="polite">
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <h2>Scan Results</h2>
+
+      <div id="metrics" class="results-grid"></div>
+
+      <div id="semanticNotice" class="analyzer-panel hidden"></div>
+
+      <h2>Crawled Pages</h2>
+      <div id="pagesList" class="result-list"></div>
+
+      <h2>Potential Cannibalization Conflicts</h2>
+      <div id="conflictsList" class="result-list"></div>
+
+      <h2>Crawl Log</h2>
+      <div id="crawlLog" class="result-card"></div>
+
+      <h2>Crawl Errors</h2>
+      <div id="crawlErrors" class="result-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">© SEONEX Community · Explainable SEO Intelligence</div>
+  </footer>
+
+  <script>
+    const scanForm = document.getElementById("scanForm");
+    const scanButton = document.getElementById("scanButton");
+    const scanStatus = document.getElementById("scanStatus");
+    const resultsSection = document.getElementById("resultsSection");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function formatLabel(value) {
+      return String(value)
+        .replaceAll("_", " ")
+        .replace(/\b\w/g, character => character.toUpperCase());
+    }
+
+    function renderMetrics(data) {
+      const metrics = [
+        ["Pages Crawled", data.pages_crawled ?? 0],
+        ["Failed Pages", data.failed_pages ?? 0],
+        ["Potential Conflicts", data.conflicts?.length ?? 0],
+        ["Scan Status", data.status ?? "Unknown"]
+      ];
+
+      document.getElementById("metrics").innerHTML =
+        metrics.map(([label, value]) => `
+          <div class="result-metric">
+            <strong>${escapeHTML(value)}</strong>
+            <span>${escapeHTML(label)}</span>
+          </div>
+        `).join("");
+    }
+
+    function renderPages(pages) {
+      const container = document.getElementById("pagesList");
+
+      if (!pages || pages.length === 0) {
+        container.innerHTML = '<p class="muted">No pages were retrieved.</p>';
+        return;
+      }
+
+      container.innerHTML = pages.map((page, index) => `
+        <article class="result-card">
+          <h3>${index + 1}. ${escapeHTML(page.title || "Untitled page")}</h3>
+          <p><a href="${escapeHTML(page.url)}" target="_blank" rel="noopener noreferrer">
+            ${escapeHTML(page.url)}
+          </a></p>
+          <p><strong>Intent:</strong> ${escapeHTML(page.intent || "Not classified")}</p>
+          <p><strong>Word count:</strong> ${escapeHTML(page.word_count ?? 0)}</p>
+          <p><strong>Meta description:</strong>
+            ${escapeHTML(page.meta_description || "Not available")}
+          </p>
+        </article>
+      `).join("");
+    }
+
+    function renderConflicts(conflicts) {
+  const container = document.getElementById("conflictsList");
+
+  if (!conflicts || conflicts.length === 0) {
+    container.innerHTML = `
+      <div class="result-card">
+        No potential cannibalization conflicts were identified.
+      </div>
+    `;
+    return;
+  }
+
+  const formatPercent = (value) => {
+    const number = Number(value);
+
+    return Number.isFinite(number)
+      ? `${(number * 100).toFixed(1)}%`
+      : "Unavailable";
+  };
+
+  const signals = [
+    ["Keyword Similarity", "keyword_similarity"],
+    ["Semantic Similarity", "semantic_similarity"],
+    ["Intent Similarity", "intent_similarity"],
+    ["Title Similarity", "title_similarity"],
+    ["Heading Similarity", "heading_similarity"],
+    ["Content Overlap", "content_overlap"]
+  ];
+
+  container.innerHTML = conflicts.map((conflict, index) => {
+    const action = ["CONSOLIDATE", "DIFFERENTIATE", "KEEP"]
+      .includes(conflict.action)
+      ? conflict.action
+      : "KEEP";
+
+    const actionClass = action.toLowerCase();
+
+    const score = formatPercent(conflict.combined_score);
+
+    return `
+      <article class="result-card">
+
+        <h3>Conflict ${index + 1}</h3>
+
+        <span class="recommendation-tag ${actionClass}">
+          ${action}
+        </span>
+
+        <p><strong>Page A:</strong>
+          ${escapeHTML(conflict.title_a || conflict.page_a || "Unknown")}
+        </p>
+
+        <p><strong>Page B:</strong>
+          ${escapeHTML(conflict.title_b || conflict.page_b || "Unknown")}
+        </p>
+
+        <p>
+          <strong>Combined Similarity Score:</strong>
+          ${score}
+        </p>
+
+        <p>
+          <strong>Intent Relationship:</strong>
+          ${escapeHTML(conflict.intent_relationship || "Unknown")}
+        </p>
+
+        <div class="conflict-signals">
+          ${signals.map(([label, key]) => `
+            <div class="conflict-signal">
+              <strong>${label}</strong>
+              ${formatPercent(conflict[key])}
+            </div>
+          `).join("")}
+        </div>
+
+        <p>
+          <strong>Shared Terms:</strong>
+          ${escapeHTML(conflict.shared_terms || "None identified")}
+        </p>
+
+        <p>
+          <strong>Explanation:</strong>
+          ${escapeHTML(conflict.reason || "No explanation available")}
+        </p>
+
+        <p>
+          <strong>Human Review:</strong>
+          ${escapeHTML(conflict.human_review || "Manual review recommended")}
+        </p>
+
+        <p class="muted">
+          Similarity score indicates measured content overlap,
+          not a probability of Google ranking cannibalization.
+        </p>
+
+      </article>
+    `;
+  }).join("");
+}
+
+    function renderList(containerId, items, emptyMessage) {
+      const container = document.getElementById(containerId);
+
+      if (!items || items.length === 0) {
+        container.innerHTML = `<p class="muted">${escapeHTML(emptyMessage)}</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="result-card">${escapeHTML(
+          typeof item === "object" ? JSON.stringify(item) : item
+        )}</div>
+      `).join("");
+    }
+
+    scanForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      resultsSection.classList.add("hidden");
+      scanButton.disabled = true;
+      scanButton.textContent = "Scanning...";
+      scanStatus.classList.remove("error-message");
+      scanStatus.textContent =
+        "Connecting to SEONEX V2... Your website is being scanned. This may take some time.";
+
+      const requestData = {
+        url: document.getElementById("websiteUrl").value.trim(),
+        max_pages: Number(document.getElementById("maxPages").value),
+        authorized: document.getElementById("authorized").checked
+      };
+
+      try {
+        const response = await fetch("/api/scan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(requestData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.detail || "The scan could not be completed.");
+        }
+
+        renderMetrics(data);
+        renderPages(data.pages);
+        renderConflicts(data.conflicts);
+        renderList("crawlLog", data.crawl_log, "No crawl log available.");
+        renderList("crawlErrors", data.errors, "No crawl errors reported.");
+
+        const semanticNotice = document.getElementById("semanticNotice");
+
+        if (data.semantic_error) {
+          semanticNotice.textContent =
+            "Semantic similarity was unavailable: " + data.semantic_error +
+            ". The analyzer used the remaining available signals.";
+          semanticNotice.classList.remove("hidden");
+        } else {
+          semanticNotice.classList.add("hidden");
+        }
+
+        resultsSection.classList.remove("hidden");
+        scanStatus.textContent = "Scan completed successfully.";
+
+      } catch (error) {
+        scanStatus.classList.add("error-message");
+        scanStatus.textContent = "Scan failed: " + error.message;
+      } finally {
+        scanButton.disabled = false;
+        scanButton.textContent = "Scan Website";
+      }
+    });
+  </script>
+</body>
+</html>
